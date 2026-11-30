@@ -21,6 +21,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Cache apt package archives
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-doxygen
+          restore-keys: |
+            ${{ runner.os }}-apt-
+
       - name: Install Doxygen
         run: |
           sudo apt-get update
